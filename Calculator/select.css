@@ -1,0 +1,274 @@
+.ui-wrapper2 {
+    --width: 250px;
+    --height: 50px;
+    --background: #fff;
+    --text-color: #fff;
+    --border-color: rgb(185, 184, 184);
+    --border-focus-color: rgb(0, 110, 255);
+    --shadow-color: rgba(34, 60, 80, 0.2);
+    --shadow-focus-color: rgba(0, 110, 255, 0.2);
+    --dropdown-button-color: #e6e6e6;
+    --dropdown-button-hover-color: #393939;
+}
+
+.ui-wrapper2 *,
+.ui-wrapper2 *::before,
+.ui-wrapper2 *::after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: var(--text-color);
+}
+
+#selectedRatioType{
+    content: "";
+}
+
+.ui-wrapper2 {
+    width: 100%;
+    height: var(--height);
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    border-radius: 10px;
+    position: relative;
+    border: 1px solid var(--border-color);
+    background-color: var(--background);
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding-right: 0px;
+    -webkit-box-shadow: 0px 2px 5px 0px var(--shadow-color);
+    box-shadow: 0px 2px 5px 0px var(--shadow-color);
+    -webkit-transition: .4s;
+    -o-transition: .4s;
+    transition: .4s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.ui-wrapper2>input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    position: absolute;
+    left: 9999px;
+}
+
+.dropdown-container2 {
+    background-color: #000;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: flex-start;
+    -ms-flex-pack: flex-start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding: 0 10px;
+    cursor: pointer;
+    border-radius: 9px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 10;
+}
+
+.dropdown-container2::before {
+    content: "+";
+    font-size: 20px;
+    background: none !important;
+    margin-right: 8px;
+}
+
+.dropdown-container2::after {
+    content: "";
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+/* Remove the arrow - comment out or delete the ::after pseudo-element */
+/*
+.dropdown-container2::after {
+  content: "";
+  background-image: url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNDk0OTQ5IiB3aWR0aD0iNzAwcHQiIGhlaWdodD0iNzAwcHQiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDcwMCA3MDAiCiAgICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KICAgIDxwYXRoCiAgICAgICAgZD0ibTM4MC4zOSA0ODQuNzkgMzA3LjA0LTMwNS45OWMxNi43NjYtMTcuODEyIDE2Ljc2Ni00NS4wNTkgMC02MS44MjgtMTYuNzY2LTE2Ljc2Ni00NS4wNTktMTYuNzY2LTYxLjgyOCAwbC0yNzUuNiAyNzUuNi0yNzUuNi0yNzUuNmMtMTcuODEyLTE2Ljc2Ni00NS4wNTktMTYuNzY2LTYxLjgyOCAwLTE2Ljc2NiAxNi43NjYtMTYuNzY2IDQ0LjAxMiAwIDYxLjgyOGwzMDUuOTkgMzA1Ljk5YzE3LjgxMiAxNi43NjYgNDUuMDU5IDE2Ljc2NiA2MS44MjggMHoiCiAgICAgICAgZmlsbC1ydWxlPSJjdXJyZW50Q29sb3IiIC8+Cjwvc3ZnPg==");
+  width: 12px;
+  height: 12px;
+  background-position: center;
+  background-size: cover;
+  margin-left: 5px;
+  -webkit-transition: .2s;
+  -o-transition: .2s;
+  transition: .2s;
+}
+*/
+
+.select-wrapper2 {
+    width: var(--width);
+    position: absolute;
+    top: calc(var(--height) + 20px);
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transition: .2s;
+    -o-transition: .2s;
+    transition: .2s;
+    z-index: -9;
+}
+
+.select-wrapper2 ul {
+    background-color: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 0;
+    list-style: none;
+    height: fit-content;
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    white-space: nowrap;
+}
+
+.select-wrapper2 ul li {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.select-wrapper2 ul li:hover {
+    background-color: #d7d7d7;
+}
+
+.select-wrapper2 ul li label {
+    width: 100%;
+    color: #000 !important;
+}
+
+.select-wrapper2 ul li,
+.select-wrapper2 ul li * {
+    cursor: pointer;
+}
+
+.select-wrapper2 ul li span {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.input-wrapper2 {
+    width: 100%;
+    padding-left: 10px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    row-gap: 2px;
+    pointer-events: none;
+}
+
+.input-wrapper2 .textfield {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.dropdown-container2::before {
+    content: ""; /* Sign bilkul hata diya */
+}
+
+
+.input-wrapper2 .textfield span {
+    width: 100%;
+    font-size: 16px;
+    outline: none;
+    border: none;
+    background: none;
+}
+
+.invalid-msg2 {
+    font-size: 12px;
+    position: absolute;
+    color: red;
+    top: 115%;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transition: .2s;
+    -o-transition: .2s;
+    transition: .2s;
+}
+
+/* actions */
+
+#phonenumber:invalid+.invalid-msg {
+    top: 110%;
+    opacity: 1;
+    visibility: visible;
+}
+
+.ui-wrapper2:focus-within {
+    border-color: var(--border-focus-color);
+    -webkit-box-shadow: 0px 2px 5px 0px var(--shadow-focus-color);
+    box-shadow: 0px 2px 5px 0px var(--shadow-focus-color);
+}
+
+.dropdown-container2:hover {
+    background-color: var(--dropdown-button-hover-color);
+}
+
+.dropdown-checkbox:checked~.select-wrapper2 {
+    top: calc(var(--height) + 5px);
+    opacity: 1;
+    visibility: visible;
+    z-index: 99;
+}
+
+
+/* Remove arrow rotation animation since we removed the arrow */
+/*
+.dropdown-checkbox:checked+.dropdown-container2::after {
+  rotate: 180deg;
+  translate: 0 -2px;
+}
+*/
+
+
+
+
+.ui-wrapper2 input#Ratio:checked~.dropdown-container2::after {
+    content: "Ratio";
+}
+
+.ui-wrapper2 input#Proportion:checked~.dropdown-container2::after {
+    content: "Proportion";
+}

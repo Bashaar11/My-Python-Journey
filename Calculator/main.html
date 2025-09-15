@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete LCM & Simplification Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="select.css">
+    <link rel="stylesheet" href="select2.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="d-flex flex-column justify-content-center align-items-center">
+        <nav class="w-100 pb-2 p-5 d-flex justify-content-between align-items-center">
+            <div class="logo">CalciFy</div>
+
+            <button id="toggleMode" class="dark-mode-button">Dark Mode</button>
+        </nav>
+        <div class="nav-line"></div>
+    </header>
+
+    <div class="container-fluid mt-5 d-flex justify-content-center align-items-center">
+        <div class="cards-row">
+
+            <div class="col-3 card">
+                <div class="card-content" style="height: 100% !important;">
+                    <h4>LCM Calculator</h4>
+                    <div id="lcmInputs input-container-box">
+                        <div class="number-input">
+                            <input type="number" class="form-control calc-input mb-2 mt-3" placeholder="Enter Number">
+                        </div>
+                        <div class="number-input">
+                            <input type="number" class="form-control calc-input mb-2" placeholder="Enter Number">
+                        </div>
+                    </div>
+
+
+                    <div class="buttons-div mt-auto">
+                        <button class="btn btn-success btn-lg-calc" onclick="calculateLCM()">=</button>
+                        <button class="btn btn-primary btn-sm-calc" onclick="addInput('lcmInputs')">+</button>
+                        <button class="btn btn-danger btn-sm-calc" onclick="removeNumberInput()">-</button>
+                    </div>
+
+
+
+                    <div id="lcmResult" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="col-3 card">
+                <div class="card-content">
+                    <h4>Fraction Simplification</h4>
+
+                    <div id="operation" class="form-select mt-3 mb-3 ui-wrapper">
+                        <input checked id="Addition" name="flag" type="radio" value="add">
+                        <input id="Subtraction" name="flag" type="radio" value="subtract">
+                        <input id="Multiplication" name="flag" type="radio" value="multiply">
+                        <input id="Division" name="flag" type="radio" value="divide">
+                        <input class="dropdown-checkbox" name="dropdown" id="dropdown" type="checkbox">
+                        <label class="dropdown-container" for="dropdown"></label>
+                        <div class="input-wrapper">
+                            <div class="textfield">
+                                <span class="operationName" id="operationName"></span>
+                                <span class="invalid-msg">This is not a valid phone number</span>
+                            </div>
+                        </div>
+                        <div class="select-wrapper">
+                            <ul>
+                                <li class="Addition"><label for="Addition"><span>+</span>Addition</label></li>
+                                <li class="Subtraction"><label for="Subtraction"><span>-</span>Subtraction</label>
+                                </li>
+                                <li class="Multiplication"><label
+                                        for="Multiplication"><span>x</span>Multiplication</label>
+                                </li>
+                                <li class="Division"><label for="Division"><span>÷</span>Division</label></li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div id="fractionInputs">
+                        <div class="fraction-pair mb-3 input-container-box">
+                            <div class=""><input type="number" class="form-control calc-input numerator"
+                                    placeholder="Numerator">
+                            </div>
+                            <div class="mt-2"><input type="number" class="form-control calc-input denominator"
+                                    placeholder="Denominator"></div>
+                        </div>
+                        <div class="fraction-pair mb-3">
+                            <div class="mt-4"><input type="number" class="form-control calc-input numerator"
+                                    placeholder="Numerator">
+                            </div>
+                            <div class="mt-2"><input type="number" class="form-control calc-input denominator"
+                                    placeholder="Denominator"></div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="buttons-div">
+                        <button class="btn mt-2 btn-primary mb-3" onclick="addFractionInput()">+</button>
+                        <button class="btn mt-2 btn-danger mb-3" onclick="removeFractionInput()">-</button>
+                        <button class="btn btn-success" onclick="simplifyFractions()">Calculate</button>
+                        <div id="fractionResult" class="mt-3"></div>
+                    </div> -->
+
+                    <div class="buttons-div">
+                        <button class="btn btn-success btn-lg-calc mb-3" onclick="simplifyFractions()">=</button>
+                        <button class="btn btn-primary btn-sm-calc mb-3" onclick="addFractionInput('lcmInputs')">+</button>
+                        <button class="btn btn-danger btn-sm-calc align-self-baseline" onclick="removeFractionInput()">-</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-3 card">
+                <div class="card-content">
+                    <h4>Ratio and Proportion</h4>
+                    <div id="ratioTypeWrapper" class="form-select mt-3 mb-3 ui-wrapper2">
+                        <input checked id="Ratio" name="ratio" type="radio" value="ratio">
+                        <input id="Proportion" name="ratio" type="radio" value="proportion">
+                        <input class="dropdown-checkbox" name="dropdown2" id="dropdown2" type="checkbox">
+
+                        <label class="dropdown-container2" for="dropdown2">
+                        </label>
+
+                        <div class="select-wrapper2">
+                            <ul>
+                                <li class="Ratio"><label for="Ratio">Ratio</label></li>
+                                <li class="Proportion"><label for="Proportion">Proportion</label></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="ratioInputs input-container-box">
+                        <div class="row mb-3">
+                            <div class="col"><input type="number" id="ratio1" class="form-control calc-input"
+                                    placeholder="First Value"></div>
+                            <div class="col"><input type="number" id="ratio2" class="form-control calc-input"
+                                    placeholder="Second Value"></div>
+                        </div>
+                    </div>
+
+                    <div id="proportionInputs" style="display: none;">
+                        <div class="row mb-3">
+                            <div class="col"><input type="number" id="prop1" class="form-control calc-input"
+                                    placeholder="First Value Before Proportion"></div>
+                            <div class="col"><input type="number" id="prop2" class="form-control calc-input"
+                                    placeholder="Value to Find"></div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col"><input type="number" id="prop3" class="form-control calc-input"
+                                    placeholder="First Value After Proportion"></div>
+                            <div class="col"><input type="number" id="prop4" class="form-control calc-input"
+                                    placeholder="Second Value After Proportion"></div>
+                        </div>
+                    </div>
+
+                    <div class="buttons-div">
+                        <button class="btn mt-2 btn-success btn-success-3"
+                            onclick="calculateRatioOrProportion()">Calculate</button>
+                    </div>
+
+                    <div id="ratioResult" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="col-3 card">
+                <div class="card-content">
+                    <h4>Form Converter</h4>
+                    <div id="formTypeDropdown" class="form-select mb-3 ui-wrapper3">
+                        <input checked id="Improper" name="formtype" type="radio" value="improper">
+                        <input id="Mixed" name="formtype" type="radio" value="mixed">
+                        <input id="MixedProper" name="formtype" type="radio" value="mixedProper">
+
+                        <input class="dropdown-checkbox" name="dropdown3" id="dropdown3" type="checkbox">
+                        <label class="dropdown-container3" for="dropdown3"></label>
+
+                        <div class="input-wrapper3">
+                            <div class="textfield">
+                                <span class="operationName3" id="formTypeSelectedLabel"></span>
+                            </div>
+                        </div>
+
+                        <div class="select-wrapper3">
+                            <ul>
+                                <li class="Improper"><label for="Improper"><span>→</span>Improper to Proper</label></li>
+                                <li class="Mixed"><label for="Mixed"><span>↔</span>Mixed to Improper</label></li>
+                                <li class="MixedProper"><label for="MixedProper"><span>⇄</span>Mixed to Proper</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div id="formInputs input-container-box">
+                        <div class="row mb-3">
+                            <div class="col"><input type="number" id="formNumerator" class="form-control calc-input"
+                                    placeholder="Numerator"></div>
+                            <div class="col"><input type="number" id="formDenominator" class="form-control calc-input"
+                                    placeholder="Denominator"></div>
+                        </div>
+                        <div class="row mb-3" id="formSideInput" style="display: none;">
+                            <div class="col"><input type="number" id="formSideNumber" class="form-control calc-input"
+                                    placeholder="Side Number (For Mixed Fractions)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="buttons-div">
+                        <button class="btn mt-2 btn-success btn-success-3" onclick="convertForm()">Convert</button>
+                    </div>
+
+                    <div id="formResult" class="mt-3"></div>
+
+                </div>
+            </div>
+
+        </div>
+
+</body>
+<script src="script.js"></script>
+
+</html>

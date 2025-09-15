@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete LCM & Simplification Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light" id="body">
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Complete LCM & Simplification Calculator</h2>
+            <button id="toggleMode" class="btn btn-secondary">Dark Mode</button>
+        </div>
+
+        <div class="card p-4 mb-4">
+            <h4>LCM Calculator</h4>
+            <div id="lcmInputs">
+                <input type="number" class="form-control mb-2" placeholder="Enter a number" />
+                <input type="number" class="form-control mb-2" placeholder="Enter another number" />
+            </div>
+            <button class="btn btn-primary mb-3" onclick="addInput('lcmInputs')">Add More Numbers</button>
+            <button class="btn btn-danger mb-3" onclick="removeLastInput('lcmInputs')">Remove Last Number</button>
+            <button class="btn btn-success" onclick="calculateLCM()">Calculate LCM</button>
+            <div id="lcmResult" class="mt-3"></div>
+        </div>
+
+        <div class="card p-4 mb-4">
+            <h4>Fraction Simplification</h4>
+            <select id="operation" class="form-select mb-3">
+                <option value="add">Addition</option>
+                <option value="subtract">Subtraction</option>
+                <option value="multiply">Multiplication</option>
+                <option value="divide">Division</option>
+            </select>
+
+            <div id="fractionInputs">
+                <div class="row mb-3">
+                    <div class="col"><input type="number" class="form-control numerator" placeholder="Numerator"></div>
+                    <div class="col"><input type="number" class="form-control denominator" placeholder="Denominator">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col"><input type="number" class="form-control numerator" placeholder="Numerator"></div>
+                    <div class="col"><input type="number" class="form-control denominator" placeholder="Denominator">
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary mb-3" onclick="addFractionInput()">Add More Fractions</button>
+            <button class="btn btn-danger mb-3" onclick="removeLastFraction()">Remove Last Fraction</button>
+            <button class="btn btn-success" onclick="simplifyFractions()">Calculate</button>
+            <div id="fractionResult" class="mt-3"></div>
+        </div>
+
+        <div class="card p-4 mb-4">
+            <h4>Ratio and Proportion</h4>
+            <select id="ratioType" class="form-select mb-3">
+                <option value="ratio">Ratio</option>
+                <option value="proportion">Proportion</option>
+            </select>
+
+            <div id="ratioInputs">
+                <div class="row mb-3">
+                    <div class="col"><input type="number" id="ratio1" class="form-control" placeholder="First Number">
+                    </div>
+                    <div class="col"><input type="number" id="ratio2" class="form-control" placeholder="Second Number">
+                    </div>
+                </div>
+            </div>
+
+            <div id="proportionInputs" style="display: none;">
+                <div class="row mb-3">
+                    <div class="col"><input type="number" id="prop1" class="form-control"
+                            placeholder="First Value Before Proportion"></div>
+                    <div class="col"><input type="number" id="prop2" class="form-control" placeholder="Value to Find">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col"><input type="number" id="prop3" class="form-control"
+                            placeholder="First Value After Proportion"></div>
+                    <div class="col"><input type="number" id="prop4" class="form-control"
+                            placeholder="Second Value After Proportion"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="calculateRatioOrProportion()">Calculate</button>
+            <div id="ratioResult" class="mt-3"></div>
+        </div>
+
+        <div class="card p-4 mb-4">
+            <h4>Form Converter</h4>
+            <select id="formType" class="form-select mb-3">
+                <option value="improper">Improper to Proper Fraction</option>
+                <option value="mixed">Mixed to Improper Fraction</option>
+                <option value="mixedProper">Mixed to Proper Fraction</option>
+            </select>
+
+            <div id="formInputs">
+                <div class="row mb-3">
+                    <div class="col"><input type="number" id="formNumerator" class="form-control"
+                            placeholder="Numerator"></div>
+                    <div class="col"><input type="number" id="formDenominator" class="form-control"
+                            placeholder="Denominator"></div>
+                </div>
+                <div class="row mb-3" id="formSideInput" style="display: none;">
+                    <div class="col"><input type="number" id="formSideNumber" class="form-control"
+                            placeholder="Side Number (For Mixed Fractions)"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="convertForm()">Convert</button>
+            <div id="formResult" class="mt-3"></div>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('toggleMode').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            let modeButton = document.getElementById('toggleMode');
+            modeButton.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+        });
+
+        document.getElementById('ratioType').addEventListener('change', () => {
+            const type = document.getElementById('ratioType').value;
+            document.getElementById('ratioInputs').style.display = type === 'ratio' ? 'block' : 'none';
+            document.getElementById('proportionInputs').style.display = type === 'proportion' ? 'block' : 'none';
+        });
+
+        document.getElementById('formType').addEventListener('change', () => {
+            const type = document.getElementById('formType').value;
+            document.getElementById('formSideInput').style.display = (type === 'mixed' || type === 'mixedProper') ? 'block' : 'none';
+        });
+
+        function addInput(containerId) {
+            let input = document.createElement('input');
+            input.type = 'number';
+            input.className = 'form-control mb-2';
+            input.placeholder = 'Enter a number';
+            document.getElementById(containerId).appendChild(input);
+        }
+
+        function addFractionInput() {
+            let container = document.createElement('div');
+            container.className = 'row mb-3';
+
+            container.innerHTML = `
+                <div class="col"><input type="number" class="form-control numerator" placeholder="Numerator"></div>
+                <div class="col"><input type="number" class="form-control denominator" placeholder="Denominator"></div>
+            `;
+
+            document.getElementById('fractionInputs').appendChild(container);
+        }
+
+        function removeLastInput(containerId) {
+            const container = document.getElementById(containerId);
+            if (container.children.length > 2) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function removeLastFraction() {
+            const container = document.getElementById('fractionInputs');
+            if (container.children.length > 2) { // Ensure there are at least 3 fractions
+                container.removeChild(container.lastChild);
+            } else {
+                alert("You must have at least 2 fractions.");
+            }
+        }
+
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function lcm(a, b) {
+            return Math.abs(a * b) / gcd(a, b);
+        }
+
+        function calculateLCM() {
+            let inputs = document.querySelectorAll('#lcmInputs input');
+            let numbers = Array.from(inputs).map(input => parseInt(input.value)).filter(num => !isNaN(num));
+
+            if (numbers.length < 2) {
+                document.getElementById('lcmResult').innerText = "Enter at least two numbers.";
+                return;
+            }
+
+            let result = numbers.reduce((a, b) => lcm(a, b));
+            document.getElementById('lcmResult').innerText = `LCM: ${result}`;
+        }
+
+        function simplifyFractions() {
+            let operation = document.getElementById('operation').value;
+            let numerators = document.querySelectorAll('.numerator');
+            let denominators = document.querySelectorAll('.denominator');
+
+            let nums = [], dens = [];
+            numerators.forEach(n => nums.push(parseInt(n.value)));
+            denominators.forEach(d => dens.push(parseInt(d.value)));
+
+            if (nums.some(isNaN) || dens.some(isNaN)) {
+                document.getElementById('fractionResult').innerText = 'Please fill all fields correctly.';
+                return;
+            }
+
+            let commonDenominator = dens.reduce((a, b) => lcm(a, b));
+            let newNums = nums.map((n, i) => n * (commonDenominator / dens[i]));
+
+            let result;
+            if (operation === 'add') {
+                result = newNums.reduce((a, b) => a + b);
+            } else if (operation === 'subtract') {
+                result = newNums.reduce((a, b) => a - b);
+            } else if (operation === 'multiply') {
+                result = nums.reduce((a, b) => a * b);
+                commonDenominator = dens.reduce((a, b) => a * b);
+            } else if (operation === 'divide') {
+                result = nums.reduce((a, b) => a * b);
+                commonDenominator = dens.reduce((a, b) => a * b);
+                let temp = result;
+                result = commonDenominator;
+                commonDenominator = temp;
+            }
+
+            document.getElementById('fractionResult').innerText = `Result: ${result}/${commonDenominator}`;
+        }
+
+        function calculateRatioOrProportion() {
+            let type = document.getElementById('ratioType').value;
+
+            if (type === 'ratio') {
+                let a = parseInt(document.getElementById('ratio1').value);
+                let b = parseInt(document.getElementById('ratio2').value);
+
+                if (isNaN(a) || isNaN(b)) {
+                    document.getElementById('ratioResult').innerText = 'Please fill both numbers.';
+                    return;
+                }
+
+                let divisor = gcd(a, b);
+                document.getElementById('ratioResult').innerText = `Ratio: ${a / divisor} : ${b / divisor}`;
+            } else {
+                let prop1 = parseInt(document.getElementById('prop1').value);
+                let unknown = parseInt(document.getElementById('prop2').value);
+                let prop3 = parseInt(document.getElementById('prop3').value);
+                let prop4 = parseInt(document.getElementById('prop4').value);
+
+                if (isNaN(prop1) || isNaN(unknown) || isNaN(prop3) || isNaN(prop4)) {
+                    document.getElementById('ratioResult').innerText = 'Please fill all proportion fields.';
+                    return;
+                }
+
+                let result = (prop3 * prop4) / prop1;
+                document.getElementById('ratioResult').innerText = `${prop1} x ${unknown} = ${prop3} x ${prop4}\nValue of unknown: ${result}`;
+            }
+        }
+
+        function convertForm() {
+            let type = document.getElementById('formType').value;
+            let numerator = parseInt(document.getElementById('formNumerator').value);
+            let denominator = parseInt(document.getElementById('formDenominator').value);
+            let sideNumber = parseInt(document.getElementById('formSideNumber').value);
+
+            if (isNaN(numerator) || isNaN(denominator) || (type !== 'improper' && isNaN(sideNumber))) {
+                document.getElementById('formResult').innerText = 'Please fill all fields correctly.';
+                return;
+            }
+
+            if (type === 'improper') {
+                let whole = Math.floor(numerator / denominator);
+                let remainder = numerator % denominator;
+                document.getElementById('formResult').innerText = `Proper Fraction: ${whole} ${remainder}/${denominator}`;
+            } else if (type === 'mixed') {
+                let resultNumerator = (denominator * sideNumber) + numerator;
+                document.getElementById('formResult').innerText = `Improper Fraction: ${resultNumerator}/${denominator}`;
+            } else if (type === 'mixedProper') {
+                let improperNumerator = (denominator * sideNumber) + numerator;
+                let whole = Math.floor(improperNumerator / denominator);
+                let remainder = improperNumerator % denominator;
+                document.getElementById('formResult').innerText = `Proper Fraction: ${whole} ${remainder}/${denominator}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

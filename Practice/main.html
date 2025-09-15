@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete LCM & Simplification Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+    <div class="container-fluid px-5 py-3">
+        <div class="row d-flex justify-content-between align-items-center">
+
+            <div class="col-3 card">
+                <h4>LCM Calculator</h4>
+                <div id="lcmInputs">
+                    <input type="number" class="form-control mb-2" placeholder="Enter a number" />
+                    <input type="number" class="form-control mb-2" placeholder="Enter a number" />
+                </div>
+                <button class="btn btn-primary mb-3" onclick="addInput('lcmInputs')">Add More Numbers</button>
+                <button class="btn btn-success" onclick="calculateLCM()">Calculate LCM</button>
+                <div id="lcmResult" class="mt-3"></div>
+            </div>
+
+            <div class="col-3 card">
+                <h4>Fraction Simplification</h4>
+                <select id="operation" class="form-select mb-3">
+                    <option value="add">Addition</option>
+                    <option value="subtract">Subtraction</option>
+                    <option value="multiply">Multiplication</option>
+                    <option value="divide">Division</option>
+                </select>
+
+                <div id="fractionInputs">
+                    <div class="row mb-3">
+                        <div class="col"><input type="number" class="form-control numerator" placeholder="Numerator">
+                        </div>
+                        <div class="col"><input type="number" class="form-control denominator"
+                                placeholder="Denominator"></div>
+                    </div>
+                </div>
+                <button class="btn btn-primary mb-3" onclick="addFractionInput()">Add More Fractions</button>
+                <button class="btn btn-success" onclick="simplifyFractions()">Calculate</button>
+                <div id="fractionResult" class="mt-3"></div>
+            </div>
+
+            <div class="col-3 card">
+                <h4>Ratio and Proportion</h4>
+                <select id="ratioType" class="form-select mb-3">
+                    <option value="ratio">Ratio</option>
+                    <option value="proportion">Proportion</option>
+                </select>
+
+                <div id="ratioInputs">
+                    <div class="row mb-3">
+                        <div class="col"><input type="number" id="ratio1" class="form-control"
+                                placeholder="First Number"></div>
+                        <div class="col"><input type="number" id="ratio2" class="form-control"
+                                placeholder="Second Number"></div>
+                    </div>
+                </div>
+
+                <div id="proportionInputs" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col"><input type="number" id="prop1" class="form-control"
+                                placeholder="First Value Before Proportion"></div>
+                        <div class="col"><input type="number" id="prop2" class="form-control"
+                                placeholder="Value to Find"></div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col"><input type="number" id="prop3" class="form-control"
+                                placeholder="First Value After Proportion"></div>
+                        <div class="col"><input type="number" id="prop4" class="form-control"
+                                placeholder="Second Value After Proportion"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="calculateRatioOrProportion()">Calculate</button>
+                <div id="ratioResult" class="mt-3"></div>
+            </div>
+
+            <div class="col-3 card">
+                <h4>Form Converter</h4>
+                <select id="formType" class="form-select mb-3">
+                    <option value="improper">Improper to Proper Fraction</option>
+                    <option value="mixed">Mixed to Improper Fraction</option>
+                    <option value="mixedProper">Mixed to Proper Fraction</option>
+                </select>
+
+                <div id="formInputs">
+                    <div class="row mb-3">
+                        <div class="col"><input type="number" id="formNumerator" class="form-control"
+                                placeholder="Numerator"></div>
+                        <div class="col"><input type="number" id="formDenominator" class="form-control"
+                                placeholder="Denominator"></div>
+                    </div>
+                    <div class="row mb-3" id="formSideInput" style="display: none;">
+                        <div class="col"><input type="number" id="formSideNumber" class="form-control"
+                                placeholder="Side Number (For Mixed Fractions)"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="convertForm()">Convert</button>
+                <div id="formResult" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="script.js"></script>
+
+</html>

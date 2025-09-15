@@ -1,0 +1,35 @@
+
+header{
+    width: 100vw;
+}
+
+.nav-line{
+    width: 50%;
+    height: .5px;
+    justify-self: center;
+    background-color: #ccc;
+    border-bottom: .5px solid #ccc;
+    opacity: .5;
+}
+
+.logo{
+    font-size: xx-large;
+    font-weight: 500;
+}
+
+.dark-mode-button {
+    background-color: #7a5af5; /* Adjust to your exact purple if needed */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(122, 90, 245, 0.6), 0 0 30px rgba(122, 90, 245, 0.4);
+    transition: all 0.3s ease;
+}
+
+.dark-mode-button:hover {
+    box-shadow: 0 0 20px rgba(122, 90, 245, 0.8), 0 0 40px rgba(122, 90, 245, 0.5);
+    transform: scale(1.05);
+}
